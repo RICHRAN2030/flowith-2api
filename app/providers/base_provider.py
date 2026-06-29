@@ -12,5 +12,12 @@ class BaseProvider(ABC):
         pass
 
     @abstractmethod
+    async def image_generation(
+        self,
+        request_data: Dict[str, Any]
+    ) -> JSONResponse:
+        pass
+
+    @abstractmethod
     async def get_models(self) -> JSONResponse:
         pass
